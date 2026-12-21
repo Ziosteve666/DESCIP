@@ -22,6 +22,7 @@ import { formatUnitLabel } from '../../data/ingredients';
 import { tDict } from '../../i18n/translations';
 import { Language, Recipe, UnitSystem } from '../../types/domain';
 import { LiquidButton, ModalShell } from '../ui/MotionPrimitives';
+import { AiImageLabel } from '../ui/AiImageLabel';
 import { RecipeImage } from '../ui/IngredientIllustration';
 
 interface RecipeDetailModalProps {
@@ -134,7 +135,7 @@ export const RecipeDetailModal: React.FC<RecipeDetailModalProps> = ({
       <div className="p-5 sm:p-8 space-y-7">
         {/* Hero Image + Primary Summary (no duplicate h2 title since sticky ModalShell shows title) */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
-          <div className="md:col-span-5 rounded-3xl overflow-hidden aspect-[4/3] md:aspect-auto md:min-h-[260px] border border-[#304B3B]/10">
+          <div className="md:col-span-5 relative rounded-3xl overflow-hidden aspect-[4/3] md:aspect-auto md:min-h-[260px] border border-[#304B3B]/10">
             <RecipeImage
               src={recipe.imageUrl}
               alt={title}
@@ -142,6 +143,7 @@ export const RecipeDetailModal: React.FC<RecipeDetailModalProps> = ({
               cuisine={recipe.cuisine}
               className="w-full h-full object-cover"
             />
+            <AiImageLabel imageUrl={recipe.imageUrl} lang={lang} />
           </div>
 
           <div className="md:col-span-7 flex flex-col justify-between gap-4">

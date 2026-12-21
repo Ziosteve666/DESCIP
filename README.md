@@ -44,6 +44,10 @@ For a real instance with accounts and community, follow [INSTALLATION.md](INSTAL
 Code: MIT. Documentation, recipes and photos: CC BY 4.0 where cleared (see `CONTENT-LICENSE.md`). The dish photos of the original
 project are **not** included; the demo shows neutral placeholders.
 
+## AI-generated visuals
+
+Some food photographs and illustrations shown in Descip were generated with AI image tools (for example the official catalogue photos and the built-in demo dishes). The app marks recipe images that are confirmed AI-generated with an "AI-generated image" label. Photos uploaded by members are never labelled that way. Where the origin of an image is unknown we make no claim either way; see [ASSET-PROVENANCE.md](ASSET-PROVENANCE.md). This public repository ships neutral placeholder images instead of those photos.
+
 ## Status
 
 Beta. Use at your own risk, back up your Supabase project, and read [SECURITY.md](SECURITY.md) before opening registration.

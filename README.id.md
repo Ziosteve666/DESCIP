@@ -31,6 +31,10 @@ Kode: MIT. Dokumentasi, resep, foto: CC BY 4.0 untuk yang sudah dinyatakan bersi
 ## Dokumen tambahan
 [AUTH_SETUP.md](AUTH_SETUP.md) (pengamanan pendaftaran) · [COMMUNITY_CENTER.md](COMMUNITY_CENTER.md) (panduan Pusat Komunitas) · [TAKEDOWN.md](TAKEDOWN.md) (hak cipta & penurunan konten) · [DCO.md](DCO.md).
 
+## Visual buatan AI
+
+Sebagian foto makanan dan ilustrasi di Descip dibuat dengan alat gambar AI (misalnya foto katalog resmi dan hidangan demo bawaan). Aplikasi memberi label "Gambar buatan AI" pada gambar resep yang terkonfirmasi buatan AI. Foto yang diunggah anggota tidak pernah diberi label itu. Jika asal sebuah gambar tidak diketahui, kami tidak membuat klaim apa pun; lihat [ASSET-PROVENANCE.md](ASSET-PROVENANCE.md). Repositori publik ini berisi gambar placeholder netral, bukan foto-foto tersebut.
+
 ## Status
 
 Beta. Pakai dengan risiko sendiri, cadangkan proyek Supabase Anda, dan baca [SECURITY.md](SECURITY.md) sebelum membuka pendaftaran.

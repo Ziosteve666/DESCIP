@@ -3,6 +3,7 @@ import { AlertTriangle, Clock, Heart } from 'lucide-react';
 import { Language, Recipe } from '../../types/domain';
 import { SpotlightCard } from '../ui/MotionPrimitives';
 import { RecipeImage } from '../ui/IngredientIllustration';
+import { AiImageLabel } from '../ui/AiImageLabel';
 import { allergenLabel, checkAllergens } from '../../data/allergens';
 import { categoryLabel, countryLabel, cuisineLabel } from '../../data/catalogLabels';
 import { useUserAllergens } from '../../context/UserAllergensContext';
@@ -60,6 +61,7 @@ export const RecipeCard: React.FC<RecipeCardProps> = ({
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+        <AiImageLabel imageUrl={recipe.imageUrl} lang={lang} />
         <button
           type="button"
           onClick={(e) => {
