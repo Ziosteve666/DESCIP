@@ -1,0 +1,165 @@
+@import "tailwindcss";
+/* Never scan private catalog content or staged function artifacts into client CSS. */
+@source not "../catalog-preview";
+@source not "../server/catalogExpansionStage";
+@source not "../server/catalogV1Stage";
+@source not "../private-catalog-build-source";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --dk-ivory: #FAF8F2;
+    --dk-sage: #DDE7D5;
+    --dk-garden: #73967B;
+    --dk-forest: #304B3B;
+    --dk-peach: #E7B78A;
+    --dk-surface: #FFFFFF;
+    --dk-surface-soft: #F3EFE4;
+    --dk-ink: #1E2E24;
+    --dk-ink-muted: #586B5E;
+    --dk-border: rgba(48, 75, 59, 0.12);
+    --dk-glass: rgba(250, 248, 242, 0.78);
+    --dk-glass-border: rgba(255, 255, 255, 0.65);
+  }
+
+  .dark {
+    --dk-ivory: #111914;
+    --dk-sage: #213026;
+    --dk-garden: #83A88B;
+    --dk-forest: #DDE7D5;
+    --dk-peach: #E7B78A;
+    --dk-surface: #18231C;
+    --dk-surface-soft: #1E2B23;
+    --dk-ink: #EEF2EB;
+    --dk-ink-muted: #A1B3A6;
+    --dk-border: rgba(221, 231, 213, 0.12);
+    --dk-glass: rgba(24, 35, 28, 0.8);
+    --dk-glass-border: rgba(221, 231, 213, 0.14);
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--dk-ivory);
+    color: var(--dk-ink);
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Fraunces', Georgia, serif;
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Glassmorphism 2.0 */
+.glass-panel {
+  background: var(--dk-glass);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid var(--dk-glass-border);
+  box-shadow: 0 12px 36px -14px rgba(30, 46, 36, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.dark .glass-panel {
+  box-shadow: 0 14px 40px -14px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Liquid / Jelly button tactile spring */
+.liquid-btn {
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 180ms ease, box-shadow 180ms ease;
+}
+.liquid-btn:hover:not(:disabled) {
+  transform: translateY(-1px) scale(1.02);
+}
+.liquid-btn:active:not(:disabled) {
+  transform: scaleX(1.04) scaleY(0.92);
+}
+
+/* Shimmer Skeleton */
+@keyframes dkShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.dk-shimmer {
+  background: linear-gradient(90deg, rgba(115, 150, 123, 0.08) 25%, rgba(231, 183, 138, 0.22) 50%, rgba(115, 150, 123, 0.08) 75%);
+  background-size: 200% 100%;
+  animation: dkShimmer 1.5s infinite linear;
+}
+
+/* Culinary Steam & Simmer Animations */
+@keyframes dkSteamRise {
+  0% { transform: translateY(4px) scaleX(0.92); opacity: 0; }
+  35% { opacity: 0.72; }
+  100% { transform: translateY(-18px) scaleX(1.12); opacity: 0; }
+}
+@keyframes dkPotBubble {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.12); }
+}
+@keyframes dkPanSizzle {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-2px) rotate(-1.5deg); }
+  75% { transform: translateY(-1px) rotate(1.5deg); }
+}
+
+.animate-steam-1 { animation: dkSteamRise 2.2s ease-in-out infinite; }
+.animate-steam-2 { animation: dkSteamRise 2.5s ease-in-out 0.7s infinite; }
+.animate-steam-3 { animation: dkSteamRise 2.1s ease-in-out 1.3s infinite; }
+.animate-bubble { animation: dkPotBubble 1.3s ease-in-out infinite; }
+.animate-sizzle { animation: dkPanSizzle 0.7s ease-in-out infinite; }
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .liquid-btn,
+  .dk-shimmer,
+  .animate-steam-1,
+  .animate-steam-2,
+  .animate-steam-3,
+  .animate-bubble,
+  .animate-sizzle {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Hide scrollbars cleanly where horizontal scrolling is intentional */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Page Reboot & Progressive Unfold (revision spec, Effect 2).
+   Each tab container is re-keyed on tab entry, so this runs once per entry and never
+   on data refresh, scroll batches or focus. The page's sections unfold one by one. */
+@keyframes dkCardReveal {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.dk-reboot, .dk-reboot-sub) > * > * {
+    animation: dkCardReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 65ms);
+  }
+  :is(.dk-reboot, .dk-reboot-sub) > * > *:nth-child(2) { --i: 1; }
+  :is(.dk-reboot, .dk-reboot-sub) > * > *:nth-child(3) { --i: 2; }
+  :is(.dk-reboot, .dk-reboot-sub) > * > *:nth-child(4) { --i: 3; }
+  :is(.dk-reboot, .dk-reboot-sub) > * > *:nth-child(5) { --i: 4; }
+  :is(.dk-reboot, .dk-reboot-sub) > * > *:nth-child(6) { --i: 5; }
+  :is(.dk-reboot, .dk-reboot-sub) > * > *:nth-child(7) { --i: 6; }
+  :is(.dk-reboot, .dk-reboot-sub) > * > *:nth-child(8) { --i: 7; }
+  :is(.dk-reboot, .dk-reboot-sub) > * > *:nth-child(n+9) { --i: 8; }
+}
+
+/* R3-2 chip rows: snap per chip on phones; from sm up the row wraps and the edge fade is off. */
+.dk-chip-row > * { scroll-snap-align: center; }
+@media (min-width: 640px) {
+  .dk-chip-row { -webkit-mask-image: none !important; mask-image: none !important; }
+}

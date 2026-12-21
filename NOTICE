@@ -1,0 +1,19 @@
+Descip
+Copyright (c) 2026 STEVEN
+
+This product includes third-party software, installed through npm and not
+copied into this repository. Their licences are in each package. Summary of
+the production and build dependency licences at the time of release:
+MIT, Apache-2.0, BSD-2/3-Clause, ISC, 0BSD, BlueOak-1.0.0, MPL-2.0 and CC-BY-4.0.
+
+- lightningcss (MPL-2.0): build-time CSS tool, used unmodified. Source: https://github.com/parcel-bundler/lightningcss
+- caniuse-lite (CC-BY-4.0): browser-support data used at build time, attribution: Alexis Deveria / caniuse.com.
+- React, Vite, Tailwind CSS, Motion, lucide-react, @supabase/supabase-js: MIT or Apache-2.0.
+
+Fonts are loaded from Google Fonts at run time and are licensed under the SIL Open
+Font License 1.1: Fraunces, Plus Jakarta Sans, JetBrains Mono.
+
+Trademarks: "Descip" and its logo are marks of the project owner. Forks may reuse the
+code under the MIT licence but should use a different name and logo.
+
+Run `npm ls --all` and `npm audit` for the exact, current dependency list.
